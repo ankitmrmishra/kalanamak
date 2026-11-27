@@ -1,8 +1,6 @@
 import { EmailTemplate } from "@/components/ui/emailverificationTemplate";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface SendVerificationEmailProps {
   firstName: string;
   email: string;
@@ -15,6 +13,13 @@ export async function sendVerificationEmail({
   verifyTokengen,
 }: SendVerificationEmailProps) {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.warn("RESEND_API_KEY is not configured. Skipping email dispatch.");
+      return null;
+    }
+
+    const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
       from: "Kalanamak <noreply@ankitmishra.xyz>",
       to: email,
@@ -36,3 +41,4 @@ export async function sendVerificationEmail({
     throw err;
   }
 }
+

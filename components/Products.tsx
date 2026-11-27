@@ -1,154 +1,272 @@
+"use client";
+
 import React from "react";
-import { Bricolage_Grotesque } from "next/font/google";
-
+import Image from "next/image";
+import { motion } from "motion/react";
+import {
+  ArrowRight,
+  Check,
+  Flame,
+  ShoppingBag,
+  Sparkles,
+  Star,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import Image, { StaticImageData } from "next/image";
-
-import { Target } from "lucide-react";
 import { Button } from "./ui/button";
-import Mockup from "../public/assets/ShoopinMockup.png";
+import { PRODUCTS_CATALOG, ProductItem } from "@/lib/products";
+import { useCartStore } from "@/store/cart-store";
 import { cn } from "@/lib/utils";
 
-const PoppinsFont = Bricolage_Grotesque({
-  subsets: ["latin-ext"],
-  weight: ["600"],
-});
-const BrocolageFontLight = Bricolage_Grotesque({
-  subsets: ["latin-ext"],
-  weight: ["400"],
-});
 const Products = () => {
   return (
-    <div className="flex justify-center align-middle items-center py-10 ">
-      <div className="max-w-7xl flex flex-col justify-between align-middle items-center gap-5 ">
-        <div className="heading max-w-5xl  px-4 text-center flex justify-center align-middle items-center gap-5 flex-col">
-          <span
-            className={`md:text-5xl text-4xl ${PoppinsFont.className} text-textcolur text-center`}
-          >
-            Find the Perfect Pack for Your Needs
-          </span>
-        </div>
-        <div className="grid md:grid-cols-3 grid-cols-1 md:px-20 px-2 gap-3">
-          {ProductData.map((product, index) => (
-            <ProductsCard key={index} {...product} />
+    <section id="products" className="relative py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto mb-14"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Curated Harvest Collection</span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-primary leading-[1.08]">
+            Find the Perfect Pack for{" "}
+            <span className="font-serif italic font-normal text-accent">
+              Every Kitchen
+            </span>
+          </h2>
+          <p className="mt-4 text-sm sm:text-base md:text-lg text-muted-foreground">
+            Every pack is milled in small batches, GI-verified in Siddharthnagar,
+            and currently eligible for <span className="font-mono font-semibold text-accent">20% off</span> with code{" "}
+            <span className="font-mono font-semibold text-foreground">PEARL20</span>.
+          </p>
+        </motion.div>
+
+        {/* Responsive Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          {PRODUCTS_CATALOG.map((product, index) => (
+            <ProductsCard key={product.id} product={product} index={index} />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
-type Featurestype = {
-  feature: string;
-};
-
-interface ProductsCardInterface {
-  image: StaticImageData;
-  title: string;
-  description: string;
-  Pricing: number;
-  Features: Featurestype[];
+interface ProductsCardProps {
+  product: ProductItem;
+  index: number;
 }
 
-export const ProductsCard: React.FC<ProductsCardInterface> = ({
-  image,
-  title,
-  description,
-  Pricing,
-  Features,
+export const ProductsCard: React.FC<ProductsCardProps> = ({
+  product,
+  index,
 }) => {
+  const { addItem, setCartOpen } = useCartStore();
+  const isFeatured = Boolean(product.isFeatured);
+  const savingsPercent = Math.round(
+    ((product.compareAtPrice - product.price) / product.compareAtPrice) * 100
+  );
+
+  const handleAdd = () => {
+    addItem(product, 1);
+    setCartOpen(true);
+    toast.success(`${product.shortTitle} added to bag`, {
+      description: `₹${product.price.toLocaleString("en-IN")} • Free shipping over ₹999`,
+    });
+  };
+
   return (
-    <div className="">
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      whileHover={{ y: -6 }}
+      className="h-full"
+    >
       <Card
         className={cn(
-          "text-foreground relative overflow-hidden",
-          title === "Kalanamak Rice - 25kg Pack" &&
-            "bg-primary text-primary-foreground border-2 border-accent"
+          "group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl transition-all duration-300",
+          isFeatured
+            ? "bg-primary text-primary-foreground border-2 border-accent shadow-[0_24px_60px_-15px_rgba(230,72,51,0.3)]"
+            : "bg-card text-foreground border border-border hover:border-accent/60 hover:shadow-xl"
         )}
       >
-        <CardHeader>
-          {title === "Kalanamak Rice - 25kg Pack" && (
-            <div className="max-w-max px-2 text-accent-foreground text-lg absolute top-0 right-0 bg-accent">
-              Most Ordered
-            </div>
-          )}
-          <CardTitle className={`${PoppinsFont.className} text-3xl `}>
-            {title}
-          </CardTitle>
-          <Image width={500} height={500} src={image} alt="" />
-        </CardHeader>
-        <CardContent className="flex flex-col justify-between  gap-2">
-          <div className={`${BrocolageFontLight.className}`}>{description}</div>
-          <div className="flex flex-col gap-2">
-            {Features.map((feature, index) => (
-              <div
-                key={index}
-                className="flex justify-start align-middle items-center gap-2"
-              >
-                <Target className="text-" />{" "}
-                <span className="italic ">{feature.feature}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex justify-between align-middle items-center ">
-            <span className={`${PoppinsFont.className} text-3xl`}>
-              ₹{Pricing}
-            </span>
-
-            <Button
+        {/* Top Tomato Red Ribbon */}
+        <div className="flex items-center justify-between px-5 pt-5 pb-0">
+          {product.badge ? (
+            <span
               className={cn(
-                "rounded-full bg-primary text-primary-foreground px-8 py-6 text-lg hover:bg-accent hover:text-accent-foreground transition-all duration-300",
-                title === "Kalanamak Rice - 25kg Pack" &&
-                  "bg-card text-card-foreground hover:bg-secondary"
+                "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider",
+                isFeatured
+                  ? "bg-accent text-accent-foreground"
+                  : "bg-accent/10 text-accent border border-accent/25"
               )}
             >
+              {isFeatured && <Flame className="w-3 h-3" />}
+              {product.badge}
+            </span>
+          ) : (
+            <span />
+          )}
+          <span
+            className={cn(
+              "rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold",
+              isFeatured
+                ? "bg-white/15 text-white"
+                : "bg-secondary text-secondary-foreground"
+            )}
+          >
+            {product.weight}
+          </span>
+        </div>
+
+        <CardHeader className="px-5 pt-4 pb-2">
+          {/* Studio Image Container */}
+          <div
+            className={cn(
+              "relative mx-auto w-full aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center p-4 mb-4 transition-colors",
+              isFeatured
+                ? "bg-white/5 border border-white/10"
+                : "bg-secondary/55 border border-border/60"
+            )}
+          >
+            <div className="absolute inset-0 bg-gradient-to-t from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <Image
+              src={product.image}
+              alt={product.title}
+              fill
+              className="object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-105 drop-shadow-[0_14px_20px_rgba(0,0,0,0.18)]"
+            />
+            <span className="absolute bottom-2.5 right-2.5 rounded-full bg-accent text-accent-foreground px-2 py-0.5 font-mono text-[10px] font-bold shadow-sm">
+              -{savingsPercent}%
+            </span>
+          </div>
+
+          {/* Rating & Servings */}
+          <div className="flex items-center justify-between text-xs mb-1.5">
+            <div className="flex items-center gap-1">
+              <Star className="w-3.5 h-3.5 fill-accent text-accent" />
+              <span className="font-mono font-semibold">{product.rating}</span>
+              <span
+                className={cn(
+                  "text-[11px]",
+                  isFeatured ? "text-primary-foreground/70" : "text-muted-foreground"
+                )}
+              >
+                ({product.reviews})
+              </span>
+            </div>
+            <span
+              className={cn(
+                "font-mono text-[11px]",
+                isFeatured ? "text-primary-foreground/75" : "text-muted-foreground"
+              )}
+            >
+              {product.servings}
+            </span>
+          </div>
+
+          <CardTitle className="font-display text-xl font-bold tracking-tight leading-snug">
+            {product.shortTitle}
+          </CardTitle>
+        </CardHeader>
+
+        <CardContent className="flex flex-1 flex-col justify-between gap-5 px-5 pb-5">
+          <div className="space-y-4">
+            <p
+              className={cn(
+                "text-sm leading-relaxed",
+                isFeatured ? "text-primary-foreground/80" : "text-muted-foreground"
+              )}
+            >
+              {product.description}
+            </p>
+
+            <ul className="space-y-2">
+              {product.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-2 text-xs">
+                  <span
+                    className={cn(
+                      "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full",
+                      isFeatured
+                        ? "bg-accent text-accent-foreground"
+                        : "bg-accent/15 text-accent"
+                    )}
+                  >
+                    <Check className="w-2.5 h-2.5" />
+                  </span>
+                  <span
+                    className={cn(
+                      "leading-snug",
+                      isFeatured ? "text-primary-foreground/90" : "text-foreground/90"
+                    )}
+                  >
+                    {feature}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Price & Shop Now CTA */}
+          <div
+            className={cn(
+              "pt-4 border-t flex items-center justify-between gap-3",
+              isFeatured ? "border-white/15" : "border-border"
+            )}
+          >
+            <div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-mono text-2xl font-bold tracking-tight">
+                  ₹{product.price.toLocaleString("en-IN")}
+                </span>
+                <span
+                  className={cn(
+                    "font-mono text-xs line-through",
+                    isFeatured
+                      ? "text-primary-foreground/55"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  ₹{product.compareAtPrice.toLocaleString("en-IN")}
+                </span>
+              </div>
+              <div
+                className={cn(
+                  "text-[10px] font-mono uppercase tracking-wider",
+                  isFeatured ? "text-accent" : "text-muted-foreground"
+                )}
+              >
+                Incl. all taxes
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              onClick={handleAdd}
+              className={cn(
+                "group/btn rounded-full px-5 h-11 text-xs font-semibold transition-all duration-300",
+                isFeatured
+                  ? "bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg shadow-accent/30"
+                  : "bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground"
+              )}
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
               Shop Now
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />
             </Button>
           </div>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 };
 
 export default Products;
-
-const ProductData = [
-  {
-    image: Mockup,
-    title: "Kalanamak Rice - 10kg Pack",
-    description:
-      "Perfect for small families, this 10kg pack offers the finest quality Kalanamak rice with its authentic aroma and flavor.",
-    Pricing: 1200,
-    Features: [
-      { feature: "Premium organic Kalanamak rice" },
-      { feature: "Ideal for daily consumption" },
-      { feature: "Vacuum-sealed for freshness" },
-    ],
-  },
-  {
-    image: Mockup,
-    title: "Kalanamak Rice - 25kg Pack",
-    description:
-      "A cost-effective option for larger households or bulk buyers. Experience the richness of heritage rice with this 25kg pack.",
-    Pricing: 2800,
-    Features: [
-      { feature: "Economical for bulk buyers" },
-      { feature: "Rich in nutrients and antioxidants" },
-      { feature: "Farm-to-table guarantee" },
-    ],
-  },
-  {
-    image: Mockup,
-    title: "Kalanamak Rice - 50kg Pack",
-    description:
-      "The ultimate choice for large-scale needs, including events or business use. Enjoy heritage rice at its finest.",
-    Pricing: 5000,
-    Features: [
-      { feature: "Best value for bulk purchases" },
-      { feature: "Packed with traditional flavor" },
-      { feature: "Certified organic farming" },
-    ],
-  },
-];

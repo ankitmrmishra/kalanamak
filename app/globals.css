@@ -23,55 +23,60 @@
   --primary-foreground: #fefae7;
   --primary-foreground-rgb: 254 250 231;
 
-  --secondary: #e9e5d5;
-  --secondary-rgb: 233 229 213;
-  --secondary-foreground: #554c38;
-  --secondary-foreground-rgb: 85 76 56;
+  --secondary: #efeadd;
+  --secondary-rgb: 239 234 221;
+  --secondary-foreground: #4c4433;
+  --secondary-foreground-rgb: 76 68 51;
 
-  --muted: #ebeae3;
-  --muted-rgb: 235 234 227;
-  --muted-foreground: #75746c;
-  --muted-foreground-rgb: 117 116 108;
+  --muted: #ebe6d7;
+  --muted-rgb: 235 230 215;
+  --muted-foreground: #66645b;
+  --muted-foreground-rgb: 102 100 91;
 
-  --accent: #a68a46;
-  --accent-rgb: 166 138 70;
-  --accent-foreground: #171712;
-  --accent-foreground-rgb: 23 23 18;
+  /* Tomato Red primary accent */
+  --accent: #e64833;
+  --accent-rgb: 230 72 51;
+  --accent-foreground: #ffffff;
+  --accent-foreground-rgb: 255 255 255;
 
-  --destructive: #b94a48;
-  --destructive-rgb: 185 74 72;
+  /* Warm heirloom gold secondary highlight */
+  --gold: #b48e44;
+  --gold-rgb: 180 142 68;
+
+  --destructive: #c93b2b;
+  --destructive-rgb: 201 59 43;
   --destructive-foreground: #ffffff;
   --destructive-foreground-rgb: 255 255 255;
 
-  --border: #d9d5c5;
-  --border-rgb: 217 213 197;
-  --input: #d9d5c5;
-  --input-rgb: 217 213 197;
-  --ring: #79aacf;
-  --ring-rgb: 121 170 207;
+  --border: #dfd9c7;
+  --border-rgb: 223 217 199;
+  --input: #dfd9c7;
+  --input-rgb: 223 217 199;
+  --ring: #e64833;
+  --ring-rgb: 230 72 51;
 
-  --chart-1: 12 76% 61%;
+  --chart-1: 8 78% 55%;
   --chart-2: 173 58% 39%;
   --chart-3: 197 37% 24%;
   --chart-4: 43 74% 66%;
   --chart-5: 27 87% 67%;
 
-  --radius: 0.75rem;
+  --radius: 0.875rem;
 }
 
 .dark {
-  --background: #171712;
-  --background-rgb: 23 23 18;
+  --background: #141410;
+  --background-rgb: 20 20 16;
   --foreground: #fefae7;
   --foreground-rgb: 254 250 231;
 
-  --card: #24241e;
-  --card-rgb: 36 36 30;
+  --card: #1e1e18;
+  --card-rgb: 30 30 24;
   --card-foreground: #fefae7;
   --card-foreground-rgb: 254 250 231;
 
-  --popover: #24241e;
-  --popover-rgb: 36 36 30;
+  --popover: #1e1e18;
+  --popover-rgb: 30 30 24;
   --popover-foreground: #fefae7;
   --popover-foreground-rgb: 254 250 231;
 
@@ -80,34 +85,38 @@
   --primary-foreground: #171712;
   --primary-foreground-rgb: 23 23 18;
 
-  --secondary: #36352c;
-  --secondary-rgb: 54 53 44;
+  --secondary: #2b2a22;
+  --secondary-rgb: 43 42 34;
   --secondary-foreground: #ebe5d2;
   --secondary-foreground-rgb: 235 229 210;
 
-  --muted: #302f28;
-  --muted-rgb: 48 47 40;
-  --muted-foreground: #aaa89d;
-  --muted-foreground-rgb: 170 168 157;
+  --muted: #28271f;
+  --muted-rgb: 40 39 31;
+  --muted-foreground: #aba89c;
+  --muted-foreground-rgb: 171 168 156;
 
-  --accent: #c2a967;
-  --accent-rgb: 194 169 103;
-  --accent-foreground: #171712;
-  --accent-foreground-rgb: 23 23 18;
+  /* Vibrant Tomato Red in dark mode */
+  --accent: #ff5740;
+  --accent-rgb: 255 87 64;
+  --accent-foreground: #ffffff;
+  --accent-foreground-rgb: 255 255 255;
 
-  --destructive: #c95c59;
-  --destructive-rgb: 201 92 89;
+  --gold: #c9a55b;
+  --gold-rgb: 201 165 91;
+
+  --destructive: #d94a38;
+  --destructive-rgb: 217 74 56;
   --destructive-foreground: #ffffff;
   --destructive-foreground-rgb: 255 255 255;
 
-  --border: #45443b;
-  --border-rgb: 69 68 59;
-  --input: #45443b;
-  --input-rgb: 69 68 59;
-  --ring: #79aacf;
-  --ring-rgb: 121 170 207;
+  --border: #3a392f;
+  --border-rgb: 58 57 47;
+  --input: #3a392f;
+  --input-rgb: 58 57 47;
+  --ring: #ff5740;
+  --ring-rgb: 255 87 64;
 
-  --chart-1: 220 70% 50%;
+  --chart-1: 8 82% 62%;
   --chart-2: 160 60% 45%;
   --chart-3: 30 80% 55%;
   --chart-4: 280 65% 60%;
@@ -115,12 +124,34 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: Arial, Helvetica, sans-serif;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-accent selection:text-accent-foreground overflow-x-hidden;
   }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

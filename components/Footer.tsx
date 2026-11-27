@@ -1,19 +1,14 @@
 "use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import { Facebook, Instagram, Twitter, Wheat } from "lucide-react";
-
-import { Mukta } from "next/font/google";
 import { usePathname } from "next/navigation";
-
-const mukta = Mukta({ weight: ["600"], subsets: ["devanagari"] });
+import { Facebook, Instagram, Twitter, Wheat, ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 
 const Footer = () => {
   const pathname = usePathname();
-
-  // Define pages where the footer should be excluded
   const noFooterRoutes = ["/signup", "/login"];
-
-  // Determine if the current path should hide the footer
   const hideFooter = noFooterRoutes.includes(pathname);
   return <div>{!hideFooter && <FooterComponent />}</div>;
 };
@@ -21,41 +16,56 @@ const Footer = () => {
 export default Footer;
 
 export function FooterComponent() {
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    toast.success("Subscribed to Harvest Updates!", {
+      description: `Use code PEARL20 at checkout for 20% off your first bag.`,
+    });
+    setEmail("");
+  };
+
   return (
-    <footer className="bg-card text-card-foreground border-t">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-primary text-primary-foreground border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center space-x-2">
-              <div
-                className={`logo ${mukta.className} text-primary flex justify-center items-center align-middle text-3xl gap-2 text-center`}
-              >
-                <span className="bg-primary rounded-full text-primary-foreground p-2">
-                  <Wheat />
-                </span>
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-background text-primary">
+                <Wheat className="w-5 h-5" />
+                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-accent" />
+              </span>
+              <span className="font-devanagari text-3xl font-bold tracking-tight">
                 कालानमक
-              </div>
+              </span>
             </Link>
-            <p className="text-sm text-muted-foreground">
-              Experience the authentic taste of premium quality Kalanamak rice,
-              sustainably cultivated and organically sourced.
+            <p className="text-sm text-primary-foreground/75 leading-relaxed">
+              Authentic GI-tagged Kalanamak rice from Siddharthnagar—ethically
+              harvested, naturally aromatic, and delivered farm-direct.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-foreground mb-4">
-              Quick Links
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-4">
+              Explore
             </h3>
-            <ul className="space-y-3">
-              {["Story", "Products", "Services", "Blog"].map((item) => (
-                <li key={item}>
+            <ul className="space-y-2.5 text-sm">
+              {[
+                { label: "Bag Mockups", href: "/#bags-showcase" },
+                { label: "Rice Collection", href: "/#products" },
+                { label: "Origin Story", href: "/#story" },
+                { label: "Customer Reviews", href: "/#testimonials" },
+              ].map((item) => (
+                <li key={item.label}>
                   <Link
-                    href={`/${item.toLowerCase()}`}
-                    className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                    href={item.href}
+                    className="text-primary-foreground/75 hover:text-accent transition-colors"
                   >
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -64,54 +74,71 @@ export function FooterComponent() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-sm font-semibold text-foreground mb-4">
-              Contact Us
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-4">
+              Contact
             </h3>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+            <ul className="space-y-2.5 text-sm text-primary-foreground/75">
               <li>Email: info@kalanamak.com</li>
               <li>Phone: +91 123 456 7890</li>
-              <li>Address: Siddharthnagar, Uttar Pradesh, India</li>
+              <li>Siddharthnagar, Uttar Pradesh, India</li>
             </ul>
           </div>
 
           {/* Newsletter */}
           <div>
-            <h3 className="text-sm font-semibold text-foreground mb-4">
-              Subscribe to Newsletter
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-4">
+              Harvest Dispatch
             </h3>
-            <form className="space-y-3">
+            <p className="text-xs text-primary-foreground/70 mb-3">
+              Get fresh-batch alerts and private sale codes.
+            </p>
+            <form onSubmit={handleSubscribe} className="space-y-2.5">
               <input
                 type="email"
-                placeholder="Enter your email"
-                className="w-full px-3 py-2 text-sm border rounded-md focus:outline-none focus:ring-1 focus:ring-ring"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full px-4 py-2.5 text-sm rounded-full bg-white/10 border border-white/15 text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent"
               />
               <button
                 type="submit"
-                className="w-full bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-accent/90 transition-colors"
               >
                 Subscribe
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </form>
           </div>
         </div>
 
         {/* Bottom Section */}
-        <div className="mt-8 pt-8 border-t">
-          <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Kalanamak. All rights reserved.
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p className="text-xs font-mono text-primary-foreground/65">
+              © {new Date().getFullYear()} Kalanamak Heritage Grains. All rights
+              reserved.
             </p>
-            <div className="flex space-x-6">
-              <Link href="#" className="text-muted-foreground hover:text-accent">
-                <Facebook className="h-5 w-5" />
+            <div className="flex items-center gap-5">
+              <Link
+                href="#"
+                className="text-primary-foreground/70 hover:text-accent transition-colors"
+              >
+                <Facebook className="h-4 w-4" />
                 <span className="sr-only">Facebook</span>
               </Link>
-              <Link href="#" className="text-muted-foreground hover:text-accent">
-                <Instagram className="h-5 w-5" />
+              <Link
+                href="#"
+                className="text-primary-foreground/70 hover:text-accent transition-colors"
+              >
+                <Instagram className="h-4 w-4" />
                 <span className="sr-only">Instagram</span>
               </Link>
-              <Link href="#" className="text-muted-foreground hover:text-accent">
-                <Twitter className="h-5 w-5" />
+              <Link
+                href="#"
+                className="text-primary-foreground/70 hover:text-accent transition-colors"
+              >
+                <Twitter className="h-4 w-4" />
                 <span className="sr-only">Twitter</span>
               </Link>
             </div>

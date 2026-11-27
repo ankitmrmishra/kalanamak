@@ -1,19 +1,45 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import {
+  Plus_Jakarta_Sans,
+  Inter,
+  Instrument_Serif,
+  JetBrains_Mono,
+  Mukta,
+} from "next/font/google";
 import "./globals.css";
 
-// import Footer from "@/components/Footer";
+import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/sonner";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-display",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+});
+
+const mukta = Mukta({
+  subsets: ["devanagari", "latin"],
+  weight: ["600", "700"],
+  variable: "--font-devanagari",
 });
 
 export const metadata: Metadata = {
@@ -51,15 +77,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${mukta.variable} font-sans antialiased bg-background text-foreground`}
       >
         <div className="flex flex-col min-h-screen">
-          <main className="flex-grow ">
+          <main className="flex-grow">
             {children}
-            <Toaster richColors />
+            <Toaster richColors position="bottom-right" />
           </main>
+          <Footer />
         </div>
       </body>
     </html>

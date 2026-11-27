@@ -12,10 +12,18 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        display: ["var(--font-display)", ...defaultTheme.fontFamily.sans],
+        serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
+        mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
+        devanagari: ["var(--font-devanagari)", ...defaultTheme.fontFamily.sans],
+      },
       colors: {
         background: "rgb(var(--background-rgb) / <alpha-value>)",
         textcolur: "rgb(var(--primary-rgb) / <alpha-value>)",
         foreground: "rgb(var(--foreground-rgb) / <alpha-value>)",
+        gold: "rgb(var(--gold-rgb) / <alpha-value>)",
         card: {
           DEFAULT: "rgb(var(--card-rgb) / <alpha-value>)",
           foreground: "rgb(var(--card-foreground-rgb) / <alpha-value>)",
