@@ -5,7 +5,7 @@ import { Button } from "./ui/button";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { GrapeIcon as GrainIcon, LeafIcon, SparklesIcon } from "lucide-react";
-import kalaNamakrice from "@/public/assets/rb_27946.png";
+import kalaNamakrice from "@/public/assets/PremiumKalanamakRicePouch.png";
 
 const PoppinsFont = Bricolage_Grotesque({
   subsets: ["latin-ext"],
@@ -39,14 +39,14 @@ const Hero = () => {
                 left: `${Math.random() * 100}%`,
               }}
             >
-              <GrainIcon className="w-8 h-8 text-[#026147]" />
+              <GrainIcon className="w-8 h-8 text-primary" />
             </motion.div>
           ))}
         </div>
 
         {/* Decorative circles */}
-        <div className="absolute top-20 left-20 w-64 h-64 bg-[#026147] rounded-full opacity-5" />
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#8B5A2B] rounded-full opacity-5" />
+        <div className="absolute top-20 left-20 w-64 h-64 bg-primary rounded-full opacity-5" />
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-accent rounded-full opacity-5" />
       </div>
 
       <div className="relative container mx-auto px-4 py-12 flex flex-col lg:flex-row items-center justify-between gap-12">
@@ -58,20 +58,20 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="flex items-center justify-center lg:justify-start gap-2 mb-6">
-              <SparklesIcon className="w-6 h-6 text-[#8B5A2B]" />
-              <span className={`${inter.className} text-[#8B5A2B]`}>
+              <SparklesIcon className="w-6 h-6 text-accent" />
+              <span className={`${inter.className} text-accent`}>
                 Premium Quality
               </span>
             </div>
 
             <h1
-              className={`${PoppinsFont.className} text-[#026147] text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6`}
+              className={`${PoppinsFont.className} text-primary text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6`}
             >
               Experience the Timeless Taste of Kalanamak Rice
             </h1>
 
             <p
-              className={`${inter.className} text-[#026147] text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 mb-8 opacity-90`}
+              className={`${inter.className} text-foreground text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 mb-8 opacity-90`}
             >
               Discover the purity of ancient grains with our organically sourced
               Kalanamak rice. Perfectly aromatic, naturally nutritious, and
@@ -79,12 +79,12 @@ const Hero = () => {
             </p>
 
             <div className="flex  justify-center lg:justify-start items-center gap-4">
-              <Button className="rounded-full bg-[#026147] px-8 py-6 text-lg hover:bg-[#026147]/90 transition-all duration-300">
+              <Button className="rounded-full bg-primary text-primary-foreground px-8 py-6 text-lg hover:bg-primary/90 transition-all duration-300">
                 Shop Now
               </Button>
               <Button
                 variant="outline"
-                className="rounded-full border-[#8B5A2B] text-[#8B5A2B] px-8 py-6 text-lg hover:bg-[#8B5A2B] hover:text-white transition-all duration-300"
+                className="rounded-full border-accent text-accent px-8 py-6 text-lg hover:bg-accent hover:text-accent-foreground transition-all duration-300"
               >
                 Learn More
               </Button>
@@ -102,7 +102,7 @@ const Hero = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                  className="flex items-center justify-center lg:justify-start gap-2 text-[#026147]"
+                  className="flex items-center justify-center lg:justify-start gap-2 text-primary"
                 >
                   <feature.icon className="w-5 h-5" />
                   <span className={`${inter.className} text-sm`}>
@@ -127,7 +127,7 @@ const Hero = () => {
               alt="Premium Kalanamak Rice"
               width={600}
               height={600}
-              className="object-cover rounded-full -rotate-90"
+              className="object-cover "
               priority
             />
             {/* Floating badges */}
@@ -136,14 +136,14 @@ const Hero = () => {
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              <LeafIcon className="w-6 h-6 text-[#026147]" />
+              <LeafIcon className="w-6 h-6 text-primary" />
             </motion.div>
             <motion.div
               className="absolute -bottom-4 -left-4  rounded-full p-4 "
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 3, repeat: Infinity, delay: 1.5 }}
             >
-              <SparklesIcon className="w-6 h-6 text-[#8B5A2B]" />
+              <SparklesIcon className="w-6 h-6 text-accent" />
             </motion.div>
           </div>
         </motion.div>

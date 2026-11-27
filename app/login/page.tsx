@@ -72,24 +72,24 @@ export default function Page() {
 
   return (
     <div className=" flex w-full   justify-center align-middle  items-center h-full  min-h-screen ">
-      <div className="logincomponent bg-[#026147]/25 w-[25rem]  md:min-w-[30rem] md:mt-1 rounded-lg  px-10  flex flex-col justify-between align-middle border border-[#026147] py-10 backdrop-blur-3xl shadow-2xl ">
+      <div className="logincomponent bg-card w-[25rem] md:min-w-[30rem] md:mt-1 rounded-lg px-10 flex flex-col justify-between align-middle border border-border py-10 shadow-2xl">
         <div className="logo flex flex-col ">
           <div
-            className={`logo ${mukta.className} text-[#026147] flex justify-center items-center align-middle text-3xl gap-2 text-center`}
+            className={`logo ${mukta.className} text-primary flex justify-center items-center align-middle text-3xl gap-2 text-center`}
           >
-            <span className="bg-[#026147] rounded-full text-[#fef3e9] p-2">
+            <span className="bg-primary rounded-full text-primary-foreground p-2">
               <Wheat />
             </span>
             कालानमक
           </div>
-          <span className="text-2xl text-black py-5 font-semibold text-center w-full ">
+          <span className="text-2xl text-foreground py-5 font-semibold text-center w-full">
             Welcome Back <br /> Login to KalaNamak app
           </span>
         </div>
         <div className="form">
           <form action="" method="post" className=" flex flex-col  py-4 gap-5">
             <div className="">
-              <span className="text-black">Email</span>
+              <span className="text-foreground">Email</span>
               <input
                 onChange={handleChange}
                 required
@@ -97,11 +97,11 @@ export default function Page() {
                 name="email"
                 id=""
                 placeholder="example@gmail.com"
-                className=" w-full rounded-lg h-10 placeholder-white/60 text-black px-2  bg-[#0261482d] border border-[#026147] "
+                className="w-full rounded-lg h-10 placeholder:text-muted-foreground text-foreground px-2 bg-background border border-input"
               />
             </div>
             <div className="">
-              <span className="text-black">Password</span>
+              <span className="text-foreground">Password</span>
               <input
                 onChange={handleChange}
                 required
@@ -109,22 +109,22 @@ export default function Page() {
                 name="password"
                 id=""
                 placeholder="************"
-                className=" w-full rounded-lg h-10 placeholder-white/60 text-black px-2  bg-[#0261482d] border border-[#026147] "
+                className="w-full rounded-lg h-10 placeholder:text-muted-foreground text-foreground px-2 bg-background border border-input"
               />
             </div>
           </form>
         </div>
         <Button
           onClick={handleSubmit}
-          className=" bg-[#026147] w-full text-xl py-4 px-5 hover:bg-[#8B5A2B]"
+          className="w-full text-xl py-4 px-5 bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground"
         >
           {loading ? "Logging in..." : "LogIn"}
         </Button>
-        <Separator className="my-4 bg-black" />
+        <Separator className="my-4 bg-border" />
         <div className="text-sm">
           <span>
             Or
-            <Link href={"/signup"} className="px-1 underline text-[#8B5A2B]">
+            <Link href={"/signup"} className="px-1 underline text-accent">
               Create a New Account
             </Link>
           </span>

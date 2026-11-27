@@ -2,72 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background: #fef3e9;
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --background: #fefae7;
+  --background-rgb: 254 250 231;
+  --foreground: #171712;
+  --foreground-rgb: 23 23 18;
+
+  --card: #fbfbf9;
+  --card-rgb: 251 251 249;
+  --card-foreground: #171712;
+  --card-foreground-rgb: 23 23 18;
+
+  --popover: #fbfbf9;
+  --popover-rgb: 251 251 249;
+  --popover-foreground: #171712;
+  --popover-foreground-rgb: 23 23 18;
+
+  --primary: #171712;
+  --primary-rgb: 23 23 18;
+  --primary-foreground: #fefae7;
+  --primary-foreground-rgb: 254 250 231;
+
+  --secondary: #e9e5d5;
+  --secondary-rgb: 233 229 213;
+  --secondary-foreground: #554c38;
+  --secondary-foreground-rgb: 85 76 56;
+
+  --muted: #ebeae3;
+  --muted-rgb: 235 234 227;
+  --muted-foreground: #75746c;
+  --muted-foreground-rgb: 117 116 108;
+
+  --accent: #a68a46;
+  --accent-rgb: 166 138 70;
+  --accent-foreground: #171712;
+  --accent-foreground-rgb: 23 23 18;
+
+  --destructive: #b94a48;
+  --destructive-rgb: 185 74 72;
+  --destructive-foreground: #ffffff;
+  --destructive-foreground-rgb: 255 255 255;
+
+  --border: #d9d5c5;
+  --border-rgb: 217 213 197;
+  --input: #d9d5c5;
+  --input-rgb: 217 213 197;
+  --ring: #79aacf;
+  --ring-rgb: 121 170 207;
+
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+
+  --radius: 0.75rem;
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+.dark {
+  --background: #171712;
+  --background-rgb: 23 23 18;
+  --foreground: #fefae7;
+  --foreground-rgb: 254 250 231;
+
+  --card: #24241e;
+  --card-rgb: 36 36 30;
+  --card-foreground: #fefae7;
+  --card-foreground-rgb: 254 250 231;
+
+  --popover: #24241e;
+  --popover-rgb: 36 36 30;
+  --popover-foreground: #fefae7;
+  --popover-foreground-rgb: 254 250 231;
+
+  --primary: #fefae7;
+  --primary-rgb: 254 250 231;
+  --primary-foreground: #171712;
+  --primary-foreground-rgb: 23 23 18;
+
+  --secondary: #36352c;
+  --secondary-rgb: 54 53 44;
+  --secondary-foreground: #ebe5d2;
+  --secondary-foreground-rgb: 235 229 210;
+
+  --muted: #302f28;
+  --muted-rgb: 48 47 40;
+  --muted-foreground: #aaa89d;
+  --muted-foreground-rgb: 170 168 157;
+
+  --accent: #c2a967;
+  --accent-rgb: 194 169 103;
+  --accent-foreground: #171712;
+  --accent-foreground-rgb: 23 23 18;
+
+  --destructive: #c95c59;
+  --destructive-rgb: 201 92 89;
+  --destructive-foreground: #ffffff;
+  --destructive-foreground-rgb: 255 255 255;
+
+  --border: #45443b;
+  --border-rgb: 69 68 59;
+  --input: #45443b;
+  --input-rgb: 69 68 59;
+  --ring: #79aacf;
+  --ring-rgb: 121 170 207;
+
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+    font-family: Arial, Helvetica, sans-serif;
   }
 }

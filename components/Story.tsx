@@ -20,7 +20,7 @@ const Story = () => {
         >
           The Scented Black Pearl
         </span>
-        <p className={`text-textcolur/80 ${BrocolageFontLight.className}`}>
+        <p className={`text-muted-foreground ${BrocolageFontLight.className}`}>
           Kalanamak rice, often referred to as &quot;the scented black
           pearl,&quot; is an ancient variety of rice from the Terai region of
           Uttar Pradesh, India, particularly in areas like Siddharthnagar and
@@ -35,7 +35,7 @@ const Story = () => {
           >
             The Origin Story
           </span>
-          <p className={`text-textcolur/80 ${PoppinsFont.className}`}>
+          <p className={`text-muted-foreground ${PoppinsFont.className}`}>
             Kalanamak rice is associated with the Buddhist era and is believed
             to have been a gift from the Buddha himself. It is said that Lord
             Buddha, while passing through the Terai region after enlightenment,
@@ -43,7 +43,7 @@ const Story = () => {
             and blessings. The rice was cultivated in the surrounding areas and
             became a staple, revered for its distinct aroma and taste.
           </p>
-          <p className={`text-textcolur/80 ${PoppinsFont.className}`}>
+          <p className={`text-muted-foreground ${PoppinsFont.className}`}>
             Over time, Kalanamak rice gained fame not just for its legendary
             origin but also for its exceptional qualities. The rice grains are
             medium-long, slender, and turn aromatic during cooking, filling the

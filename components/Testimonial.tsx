@@ -90,14 +90,14 @@ const Testimonials = () => {
                 left: `${Math.random() * 100}%`,
               }}
             >
-              <GrainIcon className="w-8 h-8 text-[#026147]" />
+              <GrainIcon className="w-8 h-8 text-primary" />
             </motion.div>
           ))}
         </div>
 
         {/* Decorative circles */}
-        <div className="absolute top-20 right-20 w-64 h-64 bg-[#026147] rounded-full opacity-5" />
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#8B5A2B] rounded-full opacity-5" />
+        <div className="absolute top-20 right-20 w-64 h-64 bg-primary rounded-full opacity-5" />
+        <div className="absolute bottom-20 left-20 w-96 h-96 bg-accent rounded-full opacity-5" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -109,18 +109,18 @@ const Testimonials = () => {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center justify-center gap-2 mb-4">
-            <SparklesIcon className="w-6 h-6 text-[#8B5A2B]" />
-            <span className={`${inter.className} text-[#8B5A2B]`}>
+            <SparklesIcon className="w-6 h-6 text-accent" />
+            <span className={`${inter.className} text-accent`}>
               Customer Experiences
             </span>
           </div>
           <h2
-            className={`${PoppinsFont.className} text-[#026147] text-3xl md:text-4xl lg:text-5xl leading-tight mb-6`}
+            className={`${PoppinsFont.className} text-primary text-3xl md:text-4xl lg:text-5xl leading-tight mb-6`}
           >
             What Our Customers Say
           </h2>
           <p
-            className={`${inter.className} text-[#026147] text-lg max-w-2xl mx-auto opacity-90`}
+            className={`${inter.className} text-foreground text-lg max-w-2xl mx-auto opacity-90`}
           >
             Discover why food enthusiasts and culinary experts choose our
             premium Kalanamak rice
@@ -132,7 +132,7 @@ const Testimonials = () => {
           <div className="relative">
             {/* Large quote icon */}
             <div className="absolute -top-10 left-0 opacity-10">
-              <Quote className="w-24 h-24 text-[#026147]" />
+              <Quote className="w-24 h-24 text-primary" />
             </div>
 
             {/* Testimonial cards */}
@@ -141,7 +141,7 @@ const Testimonials = () => {
                 <motion.div
                   key={index}
                   className={cn(
-                    "absolute inset-0 bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-lg border border-[#026147]/10",
+                    "absolute inset-0 bg-card backdrop-blur-sm rounded-2xl p-8 md:p-10 shadow-lg border border-border",
                     "transition-all duration-500 ease-in-out"
                   )}
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -157,22 +157,22 @@ const Testimonials = () => {
                 >
                   <div className="flex flex-col h-full justify-between">
                     <p
-                      className={`${inter.className} text-[#026147] text-lg md:text-xl italic mb-6`}
+                      className={`${inter.className} text-foreground text-lg md:text-xl italic mb-6`}
                     >
                       &quot;{testimonial.quote}&quot;
                     </p>
                     <div className="flex items-center">
-                      <div className="w-12 h-12 rounded-full bg-[#026147]/10 flex items-center justify-center mr-4">
-                        <LeafIcon className="w-6 h-6 text-[#026147]" />
+                      <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mr-4">
+                        <LeafIcon className="w-6 h-6 text-primary" />
                       </div>
                       <div>
                         <h4
-                          className={`${PoppinsFont.className} text-[#026147] font-semibold`}
+                          className={`${PoppinsFont.className} text-primary font-semibold`}
                         >
                           {testimonial.name}
                         </h4>
                         <p
-                          className={`${inter.className} text-[#8B5A2B] text-sm`}
+                          className={`${inter.className} text-accent text-sm`}
                         >
                           {testimonial.title}
                         </p>
@@ -190,8 +190,8 @@ const Testimonials = () => {
                   key={index}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
                     activeIndex === index
-                      ? "bg-[#026147] w-6"
-                      : "bg-[#026147]/30"
+                      ? "bg-primary w-6"
+                      : "bg-secondary"
                   }`}
                   onClick={() => {
                     setActiveIndex(index);

@@ -61,14 +61,14 @@ export const ProductsCard: React.FC<ProductsCardInterface> = ({
     <div className="">
       <Card
         className={cn(
-          "text-textcolur relative overflow-hidden",
+          "text-foreground relative overflow-hidden",
           title === "Kalanamak Rice - 25kg Pack" &&
-            "bg-textcolur text-white border-2 border-orange-700"
+            "bg-primary text-primary-foreground border-2 border-accent"
         )}
       >
         <CardHeader>
           {title === "Kalanamak Rice - 25kg Pack" && (
-            <div className=" max-w-max px-2  text-white text-lg absolute top-0 right-0 bg-orange-700">
+            <div className="max-w-max px-2 text-accent-foreground text-lg absolute top-0 right-0 bg-accent">
               Most Ordered
             </div>
           )}
@@ -98,9 +98,9 @@ export const ProductsCard: React.FC<ProductsCardInterface> = ({
 
             <Button
               className={cn(
-                "rounded-full bg-[#026147] px-8 py-6 text-lg hover:bg-[#026147]/90 transition-all duration-300",
+                "rounded-full bg-primary text-primary-foreground px-8 py-6 text-lg hover:bg-accent hover:text-accent-foreground transition-all duration-300",
                 title === "Kalanamak Rice - 25kg Pack" &&
-                  "bg-white text-textcolur hover:bg-white/65"
+                  "bg-card text-card-foreground hover:bg-secondary"
               )}
             >
               Shop Now
